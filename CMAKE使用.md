@@ -94,11 +94,17 @@ _代码清单1：main.cpp_
 
 ---
 >#include <iostream>
+
 >#include "mathCalculate.h"
+
 >int main()
+
 >{
+
 >>>std::cout << "the max number is: " << ReturnMax(1,7) << std::endl;
+
 >>>return 0;
+
 >}
 ---
 
@@ -106,9 +112,13 @@ _代码清单2：mathCalculate.h_
 
 ---
 >#ifndef _MATH_CALCULATE_H
+
 >#define _MATH_CALCULATE_H
+
 >
+
 >int ReturnMax(int a, int b);
+
 >int ReturnMin(int a, int b);
 
 >#endif
@@ -117,16 +127,89 @@ _代码清单2：mathCalculate.h_
 _代码清单3：mathCalculate.cpp_
 ---
 >#include "mathCalculate.h"
->
+
 >int ReturnMax(int a, int b)
+
 >{
+
 >>>return (a > b) ? a : b;
+
 >}
+
 >
 >int ReturnMin(int a, int b)
+
 >{
+
 >>>return (a < b) ? a : b;
+
 >}
 ---
+
+**用CMake构建C++项目的步骤如下：**
+
+* 在项目根目录helloworld中创建文件 CMakeLists.txt 。文件内容如下：
+
+_代码清单4：根目录helloworld中的CMakeLists.txt_
+
+---
+>cmake_minimum_required(VERSION 3.18)
+
+>PROJECT(main)
+
+>INCLUDE_DIRECTORIES(include)
+
+>add_subdirectory(source)
+
+>AUX_SOURCE_DIRECTORY(. DIR_SRCS)
+
+>ADD_EXECUTABLE(test ${DIR_SRCS})
+
+>TARGET_LINK_LIBRARIES(test Math)
+
+>SET(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/build)
+
+---
+    其中第一行制定cmake的最低版本号，第二行表示当前工程的名称，第三行表示包含当前目录下的include目录为头文件搜索路径，第四行表示添加源文件子路径，第四行表示将当前目录的路径值存储在DIR_SRCS变量中，第五行这是将该路径的执行文件添加到执行列表当中，第六行这是将Math库链接到test当中，最后一行这是将可执行文件输出到当前目录下的build目录当中，也就是对应的可执行文件test.exe。（PS：ADD_EXECUTABLE和TARGET_LINK_LIBRARIES分别已经指定了输出文件的文件名为test，两者需要统一名称）
+
+* 在子目录source创建文件CMakeLists.txt。文件内容如下：
+
+_代码清单5：子目录source中的 CMakeLists.txt_
+
+---
+>AUX_SOURCE_DIRECTORY(. DIR_MAIN_SOURCE)
+
+>ADD_LIBRARY (Math ${DIR_MAIN_SOURCE})
+---
+
+    该两行内容将当前目录的所有文件都加到链接库文件Math当中，便于后续可执行文件进行链接执行。
+
+    完成上述文件的编写，接下来就是进行正式的编译链接操作，首先在当前文件夹中输入以下命令cmake -G "MinGW Makefiles"，生成makefiles文件，也就是根据Cmakefiles文件利用mingw32-make来生成makefile文件。
+
+    接下来就是利用mingw32-make指令进行工程的编译与链接，最后运行可执行文件即可实现代码的运行。
+
+    由于上述编译链接命令都是重复操作，可以通过编写脚本的形式实现命令批量化运行，脚本的后缀名为.bat，其具体内容为：
+
+_代码清单6：自动化编译脚本_
+---
+>mkdir build
+
+>cmake -G "MinGW Makefiles"
+
+>mingw32-make
+
+>cd build
+
+>test.exe
+---
+    上述脚本实现功能为：首先是创建build目录，然后依次对执行编译链接命令，最后进入build目录运行test程序。
+
+# 参考
+1. [CMake：CMakeLists.txt文件的编写语法](https://blog.csdn.net/yiminghd2861/article/details/85413408?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.channel_param&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.channel_param)
+
+2. [CMake 设置Target输出目录和后缀名](https://www.cnblogs.com/tangxin-blog/p/8283460.html)
+
+3. [CMake 官网教程](https://cmake.org/cmake/help/v3.13/index.html)
+
 
 
