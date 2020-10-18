@@ -74,16 +74,16 @@
     编译链接需要所有的源文件进行因此此处需要编写两个Cmakefiles文件，一个在根目录（main.cpp所在），用于将所有当前的文件编译同时将其他文件输出的二进制.o文件链接进可执行文件中，另一个这是在source文件中将所有的.cpp编译为.o文件，并放置在一个公有库当中用于根目录下的可执行文件进行链接。其层级关系如下：
 
 ---
-Helloworld
+>Helloworld
 
-	main.cpp
+>>main.cpp
 
-	Include
+>>include
 
-		mathCalculate.h
+>>>mathCalculate.h
 
-	source
+>>source
 
-		mathCalculate.cpp
+>>>mathCalculate.cpp
 
 ---
