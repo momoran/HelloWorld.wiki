@@ -87,3 +87,46 @@
 >>>mathCalculate.cpp
 
 ---
+
+如下是代码清单
+
+_代码清单1：main.cpp_
+
+---
+>#include <iostream>
+>#include "mathCalculate.h"
+>int main()
+>{
+>>>std::cout << "the max number is: " << ReturnMax(1,7) << std::endl;
+>>>return 0;
+>}
+---
+
+_代码清单2：mathCalculate.h_
+
+---
+>#ifndef _MATH_CALCULATE_H
+>#define _MATH_CALCULATE_H
+>
+>int ReturnMax(int a, int b);
+>int ReturnMin(int a, int b);
+
+>#endif
+---
+
+_代码清单3：mathCalculate.cpp_
+---
+>#include "mathCalculate.h"
+>
+>int ReturnMax(int a, int b)
+>{
+>>>return (a > b) ? a : b;
+>}
+>
+>int ReturnMin(int a, int b)
+>{
+>>>return (a < b) ? a : b;
+>}
+---
+
+
